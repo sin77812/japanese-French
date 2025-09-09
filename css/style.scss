@@ -1,0 +1,1026 @@
+// ===========================
+// Variables & Mixins
+// ===========================
+
+// Colors
+$color-primary: #0A0A0A;    // Warm Black
+$color-secondary: #FAFAF8;  // Warm White  
+$color-accent: #C9A961;     // Muted Champagne Gold
+$color-accent-hover: #B8924A; // Hover Gold
+$color-text: #787878;       // Mid Gray
+$color-bg-warm: #F5F0E8;    // Warm Beige
+$color-divider: #E8EAE6;    // Cool Gray
+
+// Typography
+$font-serif: 'Playfair Display', serif;
+$font-sans: 'Noto Sans KR', 'Noto Sans JP', sans-serif;
+
+// Breakpoints
+$desktop: 1440px;
+$laptop: 1024px;
+$tablet: 768px;
+$mobile: 480px;
+
+// Mixins
+@mixin responsive($breakpoint) {
+  @if $breakpoint == 'desktop' {
+    @media (min-width: $desktop) { @content; }
+  }
+  @else if $breakpoint == 'laptop' {
+    @media (max-width: $laptop) { @content; }
+  }
+  @else if $breakpoint == 'tablet' {
+    @media (max-width: $tablet) { @content; }
+  }
+  @else if $breakpoint == 'mobile' {
+    @media (max-width: $mobile) { @content; }
+  }
+}
+
+// ===========================
+// Reset & Base
+// ===========================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  
+  @include responsive('mobile') {
+    font-size: 14px;
+  }
+}
+
+body {
+  font-family: $font-sans;
+  font-weight: 300;
+  line-height: 1.6;
+  color: $color-primary;
+  background-color: $color-secondary;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  min-height: 100dvh; /* 모바일 뷰포트 안전 */
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: $color-divider;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+      rgba(201, 169, 97, 0.05) 25%, 
+      transparent 25%, 
+      transparent 75%, 
+      rgba(201, 169, 97, 0.05) 75%, 
+      rgba(201, 169, 97, 0.05)),
+    linear-gradient(45deg, 
+      rgba(201, 169, 97, 0.05) 25%, 
+      transparent 25%, 
+      transparent 75%, 
+      rgba(201, 169, 97, 0.05) 75%, 
+      rgba(201, 169, 97, 0.05));
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+  }
+}
+
+// 마지막 섹션 마진 누수 방지
+main > :last-child,
+body > section:last-of-type {
+  margin-bottom: 0 !important;
+}
+
+// 변형 요소들 최적화
+[style*="translateY"], 
+[class*="parallax"], 
+.floating,
+.hero__content {
+  will-change: transform;
+}
+
+// 오버플로우 범위 제한
+.hero,
+.menu__slider {
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// ===========================
+// Layout Components
+// ===========================
+
+.container {
+  max-width: 1400px;
+  padding: 0 80px;
+  margin: 0 auto;
+  
+  @include responsive('tablet') {
+    padding: 0 40px;
+  }
+  
+  @include responsive('mobile') {
+    padding: 0 20px;
+  }
+}
+
+// Golden Ratio Layout
+.content-primary { 
+  width: 61.8%; 
+}
+
+.content-secondary { 
+  width: 38.2%; 
+}
+
+// ===========================
+// Hero Section
+// ===========================
+
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: $color-primary;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(201, 169, 97, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201, 169, 97, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(250, 250, 248, 0.02) 0%, transparent 70%);
+    z-index: 0;
+  }
+  
+  &__video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2;
+    object-fit: cover;
+  }
+  
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.3) 0%, transparent 100%);
+    z-index: -1;
+  }
+  
+  &__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    padding: 0 20px;
+  }
+  
+  &__title {
+    .jp {
+      display: block;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 700;
+      color: $color-secondary;
+      letter-spacing: 0.3em;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    
+    .en {
+      display: block;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 300;
+      color: $color-secondary;
+      opacity: 0.9;
+      letter-spacing: 0.1em;
+      font-family: $font-sans;
+    }
+  }
+}
+
+// Scroll Indicator
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 50px;
+  border: 2px solid $color-secondary;
+  border-radius: 20px;
+  opacity: 0.7;
+  
+  &__wheel {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 10px;
+    background: $color-secondary;
+    border-radius: 2px;
+    animation: scroll 2s infinite;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+}
+
+// ===========================
+// Philosophy Section
+// ===========================
+
+.philosophy {
+  padding: 120px 0;
+  background: $color-secondary;
+  
+  @include responsive('tablet') {
+    padding: 80px 0;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 38.2% 61.8%;
+    gap: 60px;
+    align-items: center;
+    
+    @include responsive('tablet') {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+  
+  &__image {
+    position: relative;
+    overflow: hidden;
+    background: $color-divider;
+    min-height: 400px;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+    }
+    
+    .hover-reveal {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+    }
+    
+    &:hover .hover-reveal {
+      opacity: 1;
+    }
+  }
+  
+  &__text {
+    padding-left: 40px;
+    
+    @include responsive('tablet') {
+      padding-left: 0;
+    }
+  }
+  
+  &__line {
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    color: $color-primary;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    @include responsive('mobile') {
+      white-space: normal;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+    }
+  }
+}
+
+// ===========================
+// Space Section
+// ===========================
+
+.space {
+  padding: 120px 0;
+  background: $color-bg-warm;
+  
+  @include responsive('tablet') {
+    padding: 80px 0;
+  }
+  
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 80px;
+    
+    @include responsive('tablet') {
+      grid-template-columns: 1fr;
+      padding: 0 40px;
+      gap: 30px;
+    }
+    
+    @include responsive('mobile') {
+      padding: 0 20px;
+    }
+  }
+  
+  &__item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: $color-divider;
+    min-height: 300px;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+  
+  &__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(10,10,10,0.8), transparent);
+    color: $color-secondary;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  
+  &__item:hover &__caption {
+    transform: translateY(0);
+  }
+}
+
+// ===========================
+// Menu Section
+// ===========================
+
+.menu {
+  padding: 120px 0;
+  background: $color-primary;
+  color: $color-secondary;
+  
+  @include responsive('tablet') {
+    padding: 80px 0;
+  }
+  
+  &__container {
+    max-width: 100%;
+    position: relative;
+  }
+  
+  &__title {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    text-align: center;
+    margin-bottom: 80px;
+    letter-spacing: 0.1em;
+    
+    @include responsive('tablet') {
+      margin-bottom: 60px;
+    }
+  }
+  
+  &__slider {
+    position: relative;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  &__track {
+    display: flex;
+    transition: transform 0.5s ease;
+    gap: 60px;
+    
+    @include responsive('tablet') {
+      gap: 40px;
+    }
+  }
+  
+  &__controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+  }
+  
+  &__progress {
+    flex: 1;
+    height: 2px;
+    background: rgba(250, 250, 248, 0.2);
+    margin: 0 20px;
+    position: relative;
+    overflow: hidden;
+    
+    &-bar {
+      height: 100%;
+      background: $color-accent;
+      transition: width 0.5s ease;
+      width: 14.28%; // 1/7 = 14.28%
+    }
+  }
+  
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    
+    &-btn {
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: 1px solid rgba(250, 250, 248, 0.3);
+      color: $color-secondary;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+      
+      &:hover {
+        border-color: $color-accent;
+        color: $color-accent;
+      }
+      
+      &:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        
+        &:hover {
+          border-color: rgba(250, 250, 248, 0.3);
+          color: $color-secondary;
+        }
+      }
+    }
+  }
+  
+  &__counter {
+    color: rgba(250, 250, 248, 0.7);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    min-width: 60px;
+    text-align: center;
+  }
+  
+  &__course {
+    flex: 0 0 350px;
+    padding: 40px;
+    background: rgba(250, 250, 248, 0.05);
+    border: 1px solid rgba(250, 250, 248, 0.1);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(250, 250, 248, 0.1);
+      transform: translateY(-5px);
+    }
+    
+    @include responsive('mobile') {
+      flex: 0 0 280px;
+      padding: 30px;
+    }
+  }
+  
+  &__course-number {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: $color-accent;
+    font-family: $font-serif;
+  }
+  
+  &__course-title {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  
+  &__course-subtitle {
+    font-size: 1rem;
+    color: rgba(250, 250, 248, 0.7);
+    margin-bottom: 30px;
+    font-family: $font-sans;
+  }
+  
+  &__course-details {
+    .ingredients {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: rgba(250, 250, 248, 0.8);
+    }
+    
+    .wine-pairing {
+      font-size: 0.9rem;
+      color: $color-accent;
+      font-style: italic;
+    }
+  }
+}
+
+// ===========================
+// Testimonials Section
+// ===========================
+
+.testimonials {
+  padding: 120px 0;
+  background: $color-secondary;
+  position: relative;
+  
+  // 배경에 일본식 패턴 추가
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+      transparent 0%, 
+      rgba(201, 169, 97, 0.1) 20%, 
+      rgba(201, 169, 97, 0.2) 50%, 
+      rgba(201, 169, 97, 0.1) 80%, 
+      transparent 100%);
+  }
+  
+  // 상단 장식선
+  &::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 1px;
+    background: $color-accent;
+    opacity: 0.3;
+  }
+  
+  @include responsive('tablet') {
+    padding: 80px 0;
+  }
+  
+  .haiku-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    
+    @include responsive('tablet') {
+      gap: 60px;
+    }
+    
+    @include responsive('mobile') {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+  
+  .haiku {
+    text-align: center;
+    position: relative;
+    padding: 40px 30px;
+    
+    // 각 하이쿠 카드에 미세한 그림자와 테두리
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(to right, 
+        transparent, 
+        rgba(201, 169, 97, 0.2), 
+        transparent);
+    }
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(to right, 
+        transparent, 
+        rgba(120, 120, 120, 0.1), 
+        transparent);
+    }
+    
+    // 호버 효과
+    &:hover {
+      transform: translateY(-3px);
+      transition: transform 0.3s ease;
+      
+      &::before {
+        width: 90%;
+        background: linear-gradient(to right, 
+          transparent, 
+          rgba(201, 169, 97, 0.4), 
+          transparent);
+      }
+    }
+    
+    &__line {
+      font-size: 1.3rem;
+      line-height: 2;
+      color: $color-primary;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+      
+      // 각 줄에 페이드 인 애니메이션
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.6s ease forwards;
+      
+      &:nth-child(1) { animation-delay: 0.1s; }
+      &:nth-child(2) { animation-delay: 0.2s; }
+      &:nth-child(3) { animation-delay: 0.3s; }
+    }
+    
+    &__author {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: $color-text;
+      font-style: normal;
+      letter-spacing: 0.1em;
+      position: relative;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease 0.4s forwards;
+      
+      // 작은 일본식 인장 모티프
+      &::before {
+        content: '◯';
+        position: absolute;
+        left: -20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.7rem;
+        color: $color-accent;
+        opacity: 0.5;
+      }
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ===========================
+// Footer
+// ===========================
+
+.footer {
+  padding: 60px 0 20px;
+  background: $color-primary;
+  color: $color-secondary;
+  margin-top: auto; // 푸터를 맨 아래로
+  
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    margin-bottom: 40px;
+    
+    @include responsive('mobile') {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+  
+  &__info,
+  &__contact {
+    h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      letter-spacing: 0.1em;
+    }
+    
+    p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(250, 250, 248, 0.8);
+      
+      &:first-of-type {
+        color: $color-accent;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+    }
+  }
+  
+  &__bottom {
+    padding-top: 20px;
+    border-top: 1px solid rgba(250, 250, 248, 0.1);
+    text-align: center;
+    
+    p {
+      font-size: 0.85rem;
+      color: rgba(250, 250, 248, 0.6);
+    }
+  }
+}
+
+// ===========================
+// Reservation Orb
+// ===========================
+
+.reservation-orb {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 80px;
+  height: 80px;
+  background: $color-accent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 100;
+  overflow: hidden;
+  
+  @include responsive('mobile') {
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  &:hover {
+    background: $color-accent-hover;
+    transform: scale(1.1);
+  }
+  
+  &__default {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  &__pulse {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: $color-secondary;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  
+  &__hover {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: $color-secondary;
+    font-size: 1.2rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover &__hover {
+    opacity: 1;
+  }
+  
+  &:hover &__default {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(250, 250, 248, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(250, 250, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(250, 250, 248, 0);
+  }
+}
+
+// ===========================
+// Reservation Modal
+// ===========================
+
+.reservation-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.9);
+  z-index: 1000;
+  overflow-y: auto;
+  
+  &.active {
+    display: block;
+  }
+  
+  &__content {
+    position: relative;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 60px;
+    background: $color-secondary;
+    
+    @include responsive('mobile') {
+      margin: 20px;
+      padding: 40px 20px;
+    }
+  }
+  
+  &__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    color: $color-text;
+    transition: color 0.3s ease;
+    
+    &:hover {
+      color: $color-primary;
+    }
+  }
+  
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+    letter-spacing: 0.1em;
+  }
+}
+
+// Form Styles
+.reservation-form {
+  .form-group {
+    margin-bottom: 25px;
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: $color-text;
+      letter-spacing: 0.05em;
+    }
+    
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: $color-secondary;
+      border: 1px solid $color-divider;
+      font-family: $font-sans;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      
+      &:focus {
+        outline: none;
+        border-color: $color-accent;
+      }
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+  }
+  
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: $color-accent;
+    color: $color-secondary;
+    border: none;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: $color-accent-hover;
+    }
+  }
+}
+
+// ===========================
+// Utilities
+// ===========================
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Reduced Motion Support
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Placeholder Image Generator</title>
+</head>
+<body>
+    <h1>静寂の美食 - Placeholder Images</h1>
+    <div id="images"></div>
+    
+    <script>
+        // Placeholder image configurations
+        const images = [
+            { name: 'chef-portrait-bw.jpg', width: 600, height: 800, text: 'Chef B&W', bg: '#0A0A0A', color: '#FAFAF8' },
+            { name: 'chef-portrait-color.jpg', width: 600, height: 800, text: 'Chef Color', bg: '#C9A961', color: '#0A0A0A' },
+            { name: 'entrance.jpg', width: 800, height: 600, text: 'Entrance', bg: '#787878', color: '#FAFAF8' },
+            { name: 'main-hall.jpg', width: 800, height: 600, text: 'Main Hall', bg: '#F5F0E8', color: '#0A0A0A' },
+            { name: 'private-room.jpg', width: 800, height: 600, text: 'Private Room', bg: '#E8EAE6', color: '#0A0A0A' },
+            { name: 'og-image.jpg', width: 1200, height: 630, text: '静寂の美食', bg: '#0A0A0A', color: '#C9A961' }
+        ];
+        
+        const container = document.getElementById('images');
+        
+        images.forEach(img => {
+            // Create canvas
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Fill background
+            ctx.fillStyle = img.bg;
+            ctx.fillRect(0, 0, img.width, img.height);
+            
+            // Add text
+            ctx.fillStyle = img.color;
+            ctx.font = `${Math.min(img.width, img.height) / 10}px serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(img.text, img.width / 2, img.height / 2);
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.download = img.name;
+            link.href = canvas.toDataURL('image/jpeg', 0.9);
+            link.textContent = `Download ${img.name}`;
+            link.style.display = 'block';
+            link.style.margin = '10px 0';
+            
+            container.appendChild(link);
+        });
+    </script>
+</body>
+</html>

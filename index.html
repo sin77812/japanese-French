@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="静寂の美食 - 일본 셰프가 재해석하는 프렌치 파인다이닝. 고요 속에서 만나는 두 문화의 조화로운 미식 경험.">
+    <meta name="keywords" content="파인다이닝, 프렌치, 일본요리, 서울레스토랑, 미슐랭">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="静寂の美食 - Japanese-French Fine Dining">
+    <meta property="og:description" content="일본 셰프가 재해석하는 프렌치 파인다이닝">
+    <meta property="og:image" content="/images/og-image.jpg">
+    <meta property="og:url" content="https://example.com">
+    <meta property="og:type" content="restaurant">
+    
+    <title>静寂の美食 - Japanese-French Fine Dining</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Preload Critical Images -->
+    <link rel="preload" as="image" href="assets/images/jpfrmainhero.png">
+    <link rel="preload" as="image" href="assets/images/chef.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav__container">
+            <div class="nav__logo">
+                <span class="nav__logo-jp">静寂の美食</span>
+            </div>
+            <ul class="nav__menu">
+                <li class="nav__item">
+                    <a href="#philosophy" class="nav__link">철학</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#space" class="nav__link">공간</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#menu" class="nav__link">메뉴</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#testimonials" class="nav__link">후기</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero__image">
+            <img src="assets/images/jpfrmainhero.png" alt="静寂の美食 - Main Hero" loading="eager">
+        </div>
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+            <h1 class="hero__title" data-aos="fade-up">
+                <span class="jp">静寂の美食</span>
+                <span class="en">Poetry of France, Written in Japanese Silence</span>
+            </h1>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-indicator__wheel"></div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="philosophy">
+        <div class="container">
+            <div class="philosophy__grid">
+                <div class="philosophy__image">
+                    <img src="assets/images/chef.png" alt="Chef Portrait" loading="lazy">
+                </div>
+                <div class="philosophy__text">
+                    <p class="philosophy__line" data-aos="fade-up" data-aos-delay="0">파리에서 배운 것은 기술이 아닌 철학이었습니다</p>
+                    <p class="philosophy__line" data-aos="fade-up" data-aos-delay="200">도쿄로 돌아와 깨달은 것은 침묵의 힘이었습니다</p>
+                    <p class="philosophy__line" data-aos="fade-up" data-aos-delay="400">서울에서 완성한 것은 두 문화의 조화였습니다</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Section -->
+    <section id="space" class="space">
+        <div class="space__gallery">
+            <div class="space__item" data-space="entrance">
+                <img src="assets/images/entry.png" alt="Entrance - 시작의 고요함" loading="lazy">
+                <div class="space__caption">입구 - 시작의 고요함</div>
+            </div>
+            <div class="space__item" data-space="main">
+                <img src="assets/images/mainhall.png" alt="Main Hall - 빛과 그림자의 대화" loading="lazy">
+                <div class="space__caption">메인 홀 - 빛과 그림자의 대화</div>
+            </div>
+            <div class="space__item" data-space="private">
+                <img src="assets/images/privitroom.png" alt="Private Room - 은밀한 만찬" loading="lazy">
+                <div class="space__caption">프라이빗 룸 - 은밀한 만찬</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="menu__container">
+            <h2 class="menu__title">Seven Acts of Silence</h2>
+            <div class="menu__slider">
+                <div class="menu__track">
+                    <!-- Act 1 -->
+                    <article class="menu__course" data-course="1">
+                        <div class="menu__course-number">第一幕</div>
+                        <h3 class="menu__course-title">Amuse-bouche</h3>
+                        <p class="menu__course-subtitle">첫 인사</p>
+                        <div class="menu__course-details">
+                            <p class="ingredients">홋카이도 성게, 프랑스 캐비어, 와사비 폼</p>
+                            <p class="wine-pairing">Champagne Laurent-Perrier</p>
+                        </div>
+                    </article>
+                    
+                    <!-- Act 2 -->
+                    <article class="menu__course" data-course="2">
+                        <div class="menu__course-number">第二幕</div>
+                        <h3 class="menu__course-title">Entrée</h3>
+                        <p class="menu__course-subtitle">전채의 교향곡</p>
+                        <div class="menu__course-details">
+                            <p class="ingredients">푸아그라, 유자 젤리, 된장 캐러멜</p>
+                            <p class="wine-pairing">Gewurztraminer Alsace 2019</p>
+                        </div>
+                    </article>
+                    
+                    <!-- Act 3 -->
+                    <article class="menu__course" data-course="3">
+                        <div class="menu__course-number">第三幕</div>
+                        <h3 class="menu__course-title">Poisson</h3>
+                        <p class="menu__course-subtitle">바다의 선물</p>
+                        <div class="menu__course-details">
+                            <p class="ingredients">도미, 사프란 버터, 다시 리덕션</p>
+                            <p class="wine-pairing">Chablis Premier Cru 2018</p>
+                        </div>
+                    </article>
+                    
+                    <!-- Act 4 -->
+                    <article class="menu__course" data-course="4">
+                        <div class="menu__course-number">第四幕</div>
+                        <h3 class="menu__course-title">Viande</h3>
+                        <p class="menu__course-subtitle">대지의 은혜</p>
+                        <div class="menu__course-details">
+                            <p class="ingredients">한우 안심, 트러플, 미소 글레이즈</p>
+                            <p class="wine-pairing">Châteauneuf-du-Pape 2016</p>
+                        </div>
+                    </article>
+                    
+                    <!-- Act 5 -->
+                    <article class="menu__course" data-course="5">
+                        <div class="menu__course-number">第五幕</div>
+                        <h3 class="menu__course-title">Fromage</h3>
+                        <p class="menu__course-subtitle">발효의 미학</p>
+                        <div class="menu__course-details">
+                            <p class="ingredients">프랑스 치즈 셀렉션, 매실 콩피</p>
+                            <p class="wine-pairing">Sauternes 2017</p>
+                        </div>
+                    </article>
+                    
+                    <!-- Act 6 -->
+                    <article class="menu__course" data-course="6">
+                        <div class="menu__course-number">第六幕</div>
+                        <h3 class="menu__course-title">Dessert</h3>
+                        <p class="menu__course-subtitle">달콤한 침묵</p>
+                        <div class="menu__course-details">
+                            <p class="ingredients">말차 수플레, 유자 소르베</p>
+                            <p class="wine-pairing">Moscato d'Asti 2020</p>
+                        </div>
+                    </article>
+                    
+                    <!-- Act 7 -->
+                    <article class="menu__course" data-course="7">
+                        <div class="menu__course-number">第七幕</div>
+                        <h3 class="menu__course-title">Mignardises</h3>
+                        <p class="menu__course-subtitle">작별의 인사</p>
+                        <div class="menu__course-details">
+                            <p class="ingredients">프티 푸르, 화과자</p>
+                            <p class="wine-pairing">Espresso / Sencha</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="menu__controls">
+                    <div class="menu__progress">
+                        <div class="menu__progress-bar"></div>
+                    </div>
+                    <div class="menu__nav">
+                        <button class="menu__nav-btn menu__nav-btn--prev">&lt;</button>
+                        <span class="menu__counter">1 / 7</span>
+                        <button class="menu__nav-btn menu__nav-btn--next">&gt;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="haiku-grid">
+                <article class="haiku">
+                    <p class="haiku__line">한 접시 위에</p>
+                    <p class="haiku__line">파리와 도쿄가 만나</p>
+                    <p class="haiku__line">서울이 된다</p>
+                    <cite class="haiku__author">- 미슐랭 가이드</cite>
+                </article>
+                
+                <article class="haiku">
+                    <p class="haiku__line">침묵 속에서</p>
+                    <p class="haiku__line">맛의 대화가 시작되고</p>
+                    <p class="haiku__line">영혼이 춤춘다</p>
+                    <cite class="haiku__author">- 김OO, 미식평론가</cite>
+                </article>
+                
+                <article class="haiku">
+                    <p class="haiku__line">기다림의 끝</p>
+                    <p class="haiku__line">예술이 접시에 내려앉아</p>
+                    <p class="haiku__line">시간이 멈춘다</p>
+                    <cite class="haiku__author">- 이OO, 고객</cite>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Orb -->
+    <div class="reservation-orb" id="reservationOrb">
+        <div class="reservation-orb__default">
+            <span class="reservation-orb__pulse"></span>
+        </div>
+        <div class="reservation-orb__hover">
+            <span>予約</span>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div class="reservation-modal" id="reservationModal">
+        <div class="reservation-modal__content">
+            <button class="reservation-modal__close">&times;</button>
+            <h2>Reservation</h2>
+            <form class="reservation-form">
+                <div class="form-group">
+                    <label for="name">성함</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">연락처</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">희망 날짜</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">희망 시간</label>
+                    <select id="time" name="time" required>
+                        <option value="18:00">18:00</option>
+                        <option value="18:30">18:30</option>
+                        <option value="19:00">19:00</option>
+                        <option value="19:30">19:30</option>
+                        <option value="20:00">20:00</option>
+                        <option value="20:30">20:30</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guests">인원</label>
+                    <select id="guests" name="guests" required>
+                        <option value="2">2명</option>
+                        <option value="3">3명</option>
+                        <option value="4">4명</option>
+                        <option value="5">5명</option>
+                        <option value="6">6명</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="requests">특별 요청사항</label>
+                    <textarea id="requests" name="requests" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">예약 신청</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__info">
+                    <h3>静寂の美食</h3>
+                    <p>서울특별시 강남구 청담동 XX-XX</p>
+                    <p>화요일 - 토요일 18:00 - 22:00</p>
+                    <p>일요일, 월요일 휴무</p>
+                </div>
+                <div class="footer__contact">
+                    <p>예약 문의</p>
+                    <p>02-XXXX-XXXX</p>
+                    <p>reservation@example.com</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 静寂の美食. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js" defer></script>
+</body>
+</html>
